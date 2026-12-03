@@ -305,9 +305,10 @@
         const last = s.sessions[s.sessions.length - 1];
         const lastPct = last ? Math.round((last.c / last.n) * 100) : null;
         const exams = new Set(pool.map((p) => p.ex.id)).size;
+        const seenT = seenSet(level, t), unseen = pool.filter((p) => !seenT.has(p.uid)).length;
         return `<a class="type-card" href="#/drill/${level}/${t}">
           <div class="tc-top"><b class="jp">${esc(QTYPES[t].ja)}</b><span class="muted">${esc(QTYPES[t].en)}</span></div>
-          <div class="tc-meta"><span class="chip">${pool.length} questions</span><span class="chip">${exams} exams</span>${s.missed.length ? `<span class="chip warn">${s.missed.length} to review</span>` : ""}</div>
+          <div class="tc-meta"><span class="chip">${pool.length} questions</span><span class="chip">${exams} exams</span><span class="chip ${unseen ? "new" : ""}">${unseen} unseen</span>${s.missed.length ? `<span class="chip warn">${s.missed.length} to review</span>` : ""}</div>
           ${last ? `<div class="tc-score"><div class="mini-bar"><i style="width:${lastPct}%;background:${pctColor(lastPct)}"></i></div><span style="color:${pctColor(lastPct)}">${lastPct}%</span><span class="muted">last</span></div>` : `<div class="tc-score muted">Not practised yet</div>`}
         </a>`;
       }).join("");

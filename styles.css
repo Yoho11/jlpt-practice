@@ -538,3 +538,4 @@ kbd { font: 11px/1 ui-monospace, monospace; padding: 2px 5px; border: 1px solid 
 
 .drill-bar [data-finish] { padding: 5px 12px; font-size: 13px; white-space: nowrap; }
 .drill-bar [data-finish]:disabled { opacity: .4; cursor: default; }
+.chip.new { color: var(--accent); border-color: var(--accent); }
